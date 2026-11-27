@@ -27,9 +27,9 @@
   <link rel="manifest" href="manifest.webmanifest" />
   <link rel="preconnect" href="https://unpkg.com" />
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
-  <link rel="stylesheet" href="styles.css?v=27" />
+  <link rel="stylesheet" href="styles.css?v=28" />
 </head>
-<body data-release="27">
+<body data-release="28">
   <div class="noise" aria-hidden="true"></div>
   <header class="topbar">
     <a class="brand-home" href="./" aria-label="DRIFT home">
@@ -53,6 +53,7 @@
       <div id="map" aria-label="DRIFT Hines Park map"></div>
       <div class="map-shade"></div>
       <div class="hines-controls" aria-label="Hines Park navigation">
+        <button id="signalsToggle" class="chip active" type="button" aria-pressed="true">FINDS</button>
         <select id="hinesPlaceSelect" class="hines-control" aria-label="Choose a Hines Park place">
           <option value="">PLACES ▾</option>
           <option value="cass-benton" data-lat="42.41545" data-lng="-83.4766">CASS BENTON</option>
@@ -81,7 +82,6 @@
           <div class="layer-chips" aria-label="Map layers">
             <button id="mtbToggle" class="chip active" type="button" aria-pressed="true">BIKE TRAILS</button>
             <button id="pavedToggle" class="chip active" type="button" aria-pressed="true">PAVED PATHS</button>
-            <button id="signalsToggle" class="chip" type="button" aria-pressed="false">FINDS</button>
             <button id="landmarksToggle" class="chip" type="button" aria-pressed="false">LANDMARKS</button>
             <button id="waypointsToggle" class="chip" type="button" aria-pressed="false">WAYPOINTS</button>
             <button id="citiesToggle" class="chip" type="button" aria-pressed="false">CITIES</button>
@@ -89,15 +89,15 @@
         </div>
         <span id="trailMapStatus" role="status">LOADING TRAILS…</span>
         <button id="hinesHomeBtn" class="hines-control" type="button">RESET MAP</button>
-      <aside id="startHint" class="start-hint" aria-label="How to start">
-        <div class="eyebrow">START HERE</div>
-        <strong>Choose a trail, or turn on FINDS in MAP OPTIONS to follow a clue.</strong>
-        <p>Browse without location. Tap LOCATE when you want to see where you are.</p>
-        <button id="dismissStartHint" type="button">GOT IT</button>
-      </aside>
         </div></details>
         <button id="addWaypointBtn" class="chip" type="button">ADD WAYPOINT</button>
       </div>
+
+      <aside id="startHint" class="start-hint" aria-label="How to start">
+        <strong>Choose a place or follow a clue.</strong>
+        <p>Pick from PLACES, or tap a yellow find marker. Location is optional.</p>
+        <button id="dismissStartHint" type="button">GOT IT</button>
+      </aside>
 
       <aside id="waypointPicker" class="waypoint-picker" hidden aria-label="Choose waypoint location"><p id="waypointPickerStatus" role="status">Tap the map to place a pin, or drag the pin to adjust it.</p><button id="confirmWaypointPin" class="mini-primary" type="button" disabled>USE THIS PIN</button><button id="cancelWaypointPin" class="chip" type="button">CANCEL</button></aside>
 
@@ -264,36 +264,24 @@
   <nav class="tabbar" aria-label="App navigation">
     <button class="tab active" data-view="fieldView"><span>⌖</span>MAP</button>
     <button class="tab" data-view="trailsView"><span>⌁</span>TRAILS</button>
-    <button class="tab" data-view="archiveView"><span>▤</span>JOURNAL</button>
+    <button id="journalTab" class="tab" data-view="archiveView"><span>▤</span>JOURNAL</button>
     <button class="tab" data-view="infoView"><span>⋯</span>ABOUT</button>
   </nav>
 
-  <div id="quickStart" class="modal" hidden>
-    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="quickStartTitle">
+  <dialog id="quickStart" class="field-tour" aria-labelledby="quickStartTitle" aria-describedby="tourDescription">
+    <div id="tourSpotlight" aria-hidden="true"></div>
+    <div class="tour-card">
       <div class="signal-brand-stamp"><img src="icons/signal-glyph-192.png" alt="" aria-hidden="true" /><span>DRIFT // FIELD SIGNAL</span></div>
       <div class="modal-head">
-        <div><div class="eyebrow">DISTRIBUTED RELAYS IN FIELD TERRAIN</div><h2 id="quickStartTitle">A little adventure in Hines Park.</h2></div>
-        <button id="closeHelpBtn" class="icon-btn" aria-label="Close quick start">×</button>
+        <div><div id="tourProgress" class="eyebrow">STEP 1 OF 3</div><h2 id="quickStartTitle" tabindex="-1">Find your bearings.</h2></div>
+        <button id="closeHelpBtn" class="icon-btn" type="button">SKIP TOUR</button>
       </div>
-      <div class="quick-list">
-        <p><strong>DRIFT is a map for curious walks and rides, with clues to music and creative finds around Hines Park.</strong></p>
-        <p>A <strong>drift</strong> is an outing led by curiosity: take a different turn, linger by the water, and notice the sounds, light, and details you usually pass.</p>
-        <p>Come for a new trail, a small treasure hunt, or a reason to get outside. Hear nøfuture’s place-linked sounds where the landscape becomes part of the experience. You can simply explore; recording your route is optional. Landmarks are named places; waypoints are cool spots, rocks, plants, geological features, or wildlife sightings you notice. Keep dated observations in your private JOURNAL.</p>
-        <ol class="start-steps">
-          <li><strong>Pick somewhere to explore.</strong> Open TRAILS for routes and access points, or PLACES for a park landmark.</li>
-          <li><strong>Follow a clue.</strong> Turn on FINDS in MAP OPTIONS, then tap a marker for its clue. LOCATE can show where you are.</li>
-          <li><strong>Discover the sound.</strong> A clue may lead to music or a creative find. You might also encounter a DRIFT NFC card: scanning one could open a place-linked sound, a clue, or a project page. The destination depends on that card. Cards are optional; one is not promised at every marker.</li>
-        </ol>
-        <p><strong>ENTER THE FIELD opens the map.</strong> RECORD ROUTE saves the path of your walk or ride to JOURNAL. Location is optional for browsing; recording and nearby-find checks need precise location.</p>
-        <p>Your routes and personal finds stay on this device. Sharing a find is optional.</p>
-        <button id="learnConceptBtn" class="inline-btn" type="button">WHY FOLLOW A CLUE? →</button>
-        <p><a href="features.html">Explore all DRIFT features →</a></p>
-        <p><a href="walter.html" style="color:var(--cyan)">Dedicated to the memory of Walter Wasacz (W2) →</a></p>
-      </div>
-      <div class="respect-note"><strong>FIELD RULE:</strong> stay on public land, obey closures, respect cemeteries and memorial sites, and never place a cache at a burial site or sensitive historic marker.</div>
-      <button id="gotItBtn" class="primary" type="button">ENTER THE FIELD</button>
+      <p id="tourDescription">DRIFT is a map for curious walks, music, and creative finds in Hines Park. LOCATE shows where you are, or choose a park from PLACES. Browsing does not need location.</p>
+      <p class="tour-dedication"><a href="walter.html">Dedicated to the memory of Walter Wasacz (W2)</a></p>
+      <div class="tour-actions"><button id="tourBackBtn" class="chip" type="button" hidden>BACK</button><button id="gotItBtn" class="primary" type="button">NEXT</button></div>
+      <button id="learnConceptBtn" class="inline-btn" type="button">WHAT IS DRIFT?</button>
     </div>
-  </div>
+  </dialog>
 
   <dialog id="waypointDialog" class="waypoint-dialog" aria-labelledby="waypointTitle">
     <form id="waypointForm">
@@ -324,9 +312,9 @@
   </dialog>
 
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
-  <script src="journal-media.js?v=27"></script>
-  <script src="share.js?v=27"></script>
-  <script src="app.js?v=27"></script>
+  <script src="journal-media.js?v=28"></script>
+  <script src="share.js?v=28"></script>
+  <script src="app.js?v=28"></script>
 </body>
 </html>
 

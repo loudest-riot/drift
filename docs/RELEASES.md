@@ -1,3 +1,11 @@
+## Release 28 — First-run field tour (November 27, 2026)
+
+- Three-step, skippable, keyboard-accessible tour highlights Locate, Finds, and Journal. Automatically offered once per browser; HELP replays it. Storage failures never prevent entry; direct signal/NFC and place links retain their destinations.
+- FINDS is visible beside PLACES, with yellow discovery markers shown by default. A dismissible map prompt explains the next action outside MAP OPTIONS.
+- Locate opens MAP OPTIONS so permission and accuracy feedback are visible. No automatic location request.
+- Preserve Walter's dedication, optional sharing, device-local journal warning, and NFC/field etiquette.
+- Frontend assets and offline cache advance together to release 28.
+
 ## Release 27 — Resend email foundation (October 11, 2026)
 
 - Create DRIFT Field Notes segment in connected Resend account; no contact imports or newsletter sends.

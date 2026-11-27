@@ -252,3 +252,31 @@ button:focus-visible,a:focus-visible,select:focus-visible{outline:3px solid #b5d
 #journalRemovePhotoLabel[hidden],#newsletterSection[hidden]{display:none}.waypoint-dialog .export-check input{width:20px;min-height:20px;height:20px}
 
 #newsletterForm[hidden],#newsletterLink[hidden]{display:none}.newsletter-honeypot{position:absolute;left:-10000px;width:1px;height:1px;overflow:hidden}#newsletterForm input[type=email]{width:100%;max-width:400px;min-height:44px;padding:10px;font:inherit;font-size:16px;border:1px solid #aeb9a8;border-radius:8px}#newsletterForm .export-check input{width:20px;height:20px}#newsletterSection{margin:20px 0}
+
+/* First-run guidance leaves the actual map controls visible. */
+.hines-controls{display:grid;gap:8px}
+#signalsToggle{min-height:44px;font-size:14px;background:#fff;color:#354b33;border:1px solid #9aa994}
+#signalsToggle.active{background:#f3db5a;color:#181c16;border-color:#b5a02e}
+#fieldView>.start-hint{display:block;position:absolute;z-index:600;left:12px;right:12px;bottom:76px;width:auto;max-width:440px;padding:14px;background:#f8f9f3;color:#172119;border:1px solid #aeb9a8;border-radius:12px;box-shadow:0 3px 18px #0002}
+#fieldView>.start-hint strong{font-size:16px;line-height:1.4}
+#fieldView>.start-hint p{display:block;font-size:14px;line-height:1.5;margin:6px 0;color:#44513f}
+#fieldView .signal-dot{background:#f3db5a;border-color:#fff;box-shadow:0 1px 6px #0007}
+#fieldView>.start-hint button{min-height:44px;font-size:14px;color:#344d36}
+#fieldView>.start-hint.dismissed{display:none}
+.field-tour{position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;margin:0;padding:0;border:0;background:transparent;overflow:hidden;color:#172119}
+.field-tour::backdrop{background:#0002}
+#tourSpotlight{position:fixed;border:3px solid #f3db5a;border-radius:10px;box-shadow:0 0 0 200vmax #07100988;pointer-events:none}
+.tour-card{position:absolute;z-index:1;left:50%;bottom:max(82px,calc(env(safe-area-inset-bottom) + 68px));transform:translateX(-50%);width:min(460px,calc(100% - 24px));max-height:calc(100dvh - 175px);overflow:auto;padding:20px;border:1px solid #aeb9a8;border-radius:16px;background:#f8f9f3;box-shadow:0 12px 50px #0005;font:16px/1.5 -apple-system,BlinkMacSystemFont,Arial,sans-serif}
+.tour-bottom-target .tour-card{bottom:max(112px,calc(env(safe-area-inset-bottom) + 98px))}
+.tour-card .signal-brand-stamp{margin:0 0 12px;color:#42513d;font-size:12px}
+.tour-card .signal-brand-stamp img{width:28px;height:28px;background:#172119;border-radius:50%}
+.tour-card .modal-head{gap:12px}.tour-card .modal-head h2{font-size:24px;line-height:1.2;margin:6px 0 0;outline:none}
+.tour-card .eyebrow{font-size:12px;color:#506048}.tour-card p{font-size:16px;line-height:1.5;margin:14px 0}
+.tour-card .tour-dedication{font-size:14px}.tour-card a{color:#344d36;text-decoration:underline}
+.tour-card button{font:700 14px/1.3 -apple-system,BlinkMacSystemFont,Arial,sans-serif;min-height:44px;border-radius:8px;cursor:pointer}
+.tour-card #closeHelpBtn{flex-shrink:0;background:transparent;color:#344d36;border:0;padding:8px}
+.tour-actions{display:flex;gap:10px}.tour-actions #gotItBtn{flex:1;background:#344d36;color:#fff;margin:0;border:0}
+.tour-card #tourBackBtn{background:#fff;color:#344d36;border:1px solid #aeb9a8}.tour-card [hidden]{display:none!important}
+.tour-card #learnConceptBtn{color:#344d36;margin-top:8px}.tour-card :focus-visible{outline:3px solid #719745;outline-offset:3px}
+@media(max-height:600px){.tour-card,.tour-bottom-target .tour-card{bottom:70px;max-height:calc(100dvh - 150px);padding:12px}.tour-card .signal-brand-stamp,.tour-card .tour-dedication{display:none}.tour-card p{margin:8px 0}}
+.picking-waypoint #fieldView>.start-hint{display:none}

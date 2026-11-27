@@ -6,7 +6,7 @@ const handlers={};const elements=new Map();let closed=false,storageWorks=true;
 const get=id=>{if(!elements.has(id))elements.set(id,{value:'',checked:false,files:[],disabled:false,hidden:true,textContent:'',addEventListener(){},reset(){},close(){closed=true;this.open=false;},showModal(){this.open=true;}});return elements.get(id);};
 const photos=new Map();let state=[{id:'wp',name:'My place',kind:'ROCK',lat:42.4,lng:-83.4,entries:[{id:'note',observedAt:'2026-10-11T12:00:00Z',note:'Original'}]}];
 const context=vm.createContext({document:{getElementById:get,addEventListener:(event,fn)=>handlers[event]=fn},URL,File,Date,crypto,personalWaypoints:state,DriftMedia:{put:async(id,blob)=>photos.set(id,blob),get:async id=>photos.get(id),remove:async id=>photos.delete(id)},prepareFieldPhoto:async()=>new Blob(['stripped'],{type:'image/jpeg'}),savePersonalWaypoints:next=>{if(!storageWorks)return false;context.personalWaypoints=next;return true;},toast(){},confirm:()=>true,DriftShare:{open:data=>context.shared=data}});
-vm.runInContext(app.slice(app.indexOf('let journalWaypointId=null'),app.indexOf('// Show Quick Start')),context);
+vm.runInContext(app.slice(app.indexOf('let journalWaypointId=null'),app.indexOf('// Initialize the field')),context);
 context.initJournalTools();
 context.showJournalEditor('wp','note');get('journalText').value='Updated later';get('journalPhoto').files=[{}];get('journalDate').value='2026-10-11T12:00';
 await get('journalEntryForm').onsubmit({preventDefault(){}});
