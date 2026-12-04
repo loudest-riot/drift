@@ -1,7 +1,7 @@
-// Release 28: app code is network-first; only static images are cache-first.
-const CACHE='drift-v28';
+// Release 29: app code is network-first; only static images are cache-first.
+const CACHE='drift-v29';
 const LEAFLET=['https://unpkg.com/leaflet@1.9.4/dist/leaflet.js','https://unpkg.com/leaflet@1.9.4/dist/leaflet.css'];
-const CORE=['./journal-media.js?v=28','./share.js?v=28','./','./index.html','./field-log.html','./field-log.js?v=28','./contact.html','./privacy.html','./features.html','./updates.html','./places.html','./places.js?v=28','./data/hines-places.json','./photo-log.html','./photo-log.css?v=28','./photo-log.js?v=28','./data/photo-log.json','./walter.html','./assets/walter-w2-memory.jpg','./styles.css?v=28','./app.js?v=28','./data/hines-trails.json','./manifest.webmanifest','./assets/drift-logo-light.png','./icons/signal-glyph-180.png','./icons/signal-glyph-192.png','./icons/signal-glyph-512.png',...LEAFLET];
+const CORE=['./journal-media.js?v=28','./share.js?v=28','./','./index.html','./field-log.html','./field-log.js?v=28','./contact.html','./privacy.html','./features.html','./updates.html','./places.html','./places.js?v=28','./data/hines-places.json','./photo-log.html','./photo-log.css?v=28','./photo-log.js?v=28','./data/photo-log.json','./walter.html','./assets/walter-w2-memory.jpg','./styles.css?v=29','./app.js?v=29','./data/hines-trails.json','./manifest.webmanifest','./assets/drift-logo-light.png','./icons/signal-glyph-180.png','./icons/signal-glyph-192.png','./icons/signal-glyph-512.png',...LEAFLET];
 self.addEventListener('install',event=>{
   event.waitUntil(caches.open(CACHE).then(cache=>cache.addAll(CORE.filter(url=>!LEAFLET.includes(url))).then(()=>Promise.allSettled(LEAFLET.map(async url=>{try{await cache.add(url);}catch{const prior=await caches.match(url);if(prior)await cache.put(url,prior);}})))).then(()=>self.skipWaiting()));
 });
