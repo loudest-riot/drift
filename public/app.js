@@ -1,7 +1,7 @@
 const FIELD_KEY='lr-drift-v03';
 const OLD_KEYS=['lr-field-relay-v01'];
 const START_HINT_KEY='lr-drift-start-hint-v29';
-const TOUR_KEY='lr-drift-tour-v1';
+const TOUR_KEY='lr-drift-tour-v32';
 const INTERCEPT_RADIUS=140;
 const DETECT_RADIUS=2500;
 const MAX_LOCATION_ACCURACY=250;
@@ -565,43 +565,19 @@ function clearTrack(){
 }
 
 function setLayerButton(btn,on){btn.classList.toggle('active',on);btn.setAttribute('aria-pressed',String(on));}
-const tourSteps=[
-  {target:'locateBtn',title:'Find your bearings.',text:'DRIFT is a map for curious walks, music, and creative finds in Hines Park. LOCATE shows where you are, or choose a park from PLACES. Browsing does not need location.'},
-  {target:'signalsToggle',title:'Follow a clue.',text:'FINDS shows the yellow discovery markers. Tap one for a clue to a place-linked sound or creative find. NFC cards are optional: hold the top of your phone near a card, then tap its notification. Not every marker has a card. Stay on public land and respect closures and memorial sites.'},
-  {target:'journalTab',title:'Make it your own.',text:'Notice something? ADD WAYPOINT saves a spot; JOURNAL keeps your observations and photos. They stay in this browser on this phone unless you choose to share. Export a backup before clearing site data. Recording a route is optional.'}
-];
-let tourStep=0,tourReturnFocus=null;
-function positionTour(){
-  const dialog=document.getElementById('quickStart');if(!dialog.open)return;
-  const target=document.getElementById(tourSteps[tourStep].target);
-  const rect=target.getBoundingClientRect(),spot=document.getElementById('tourSpotlight');
-  Object.assign(spot.style,{left:`${rect.left-5}px`,top:`${rect.top-5}px`,width:`${rect.width+10}px`,height:`${rect.height+10}px`});
-  dialog.classList.toggle('tour-bottom-target',tourStep===2);
+let tourReturnFocus=null;
+function renderTour(faq=false){
+ document.getElementById('welcomeContent').hidden=faq;
+ document.getElementById('faqContent').hidden=!faq;
+ const title=document.getElementById('quickStartTitle');
+ title.textContent=faq?'DRIFT // FAQ':'The landscape is transmitting.';
+ title.focus();
 }
-function renderTour(){
-  const step=tourSteps[tourStep];
-  document.getElementById('quickStartTitle').textContent=step.title;
-  document.getElementById('tourDescription').textContent=step.text;
-  document.getElementById('tourProgress').textContent=`STEP ${tourStep+1} OF ${tourSteps.length}`;
-  document.getElementById('tourBackBtn').hidden=tourStep===0;
-  document.getElementById('gotItBtn').textContent=tourStep===2?'LET’S EXPLORE':'NEXT';
-  positionTour();document.getElementById('quickStartTitle').focus();
+function toggleHelp(show,faq=false){
+ const dialog=document.getElementById('quickStart');
+ if(show){tourReturnFocus=document.activeElement;if(!dialog.open)dialog.showModal();renderTour(faq);}
+ else{if(dialog.open)dialog.close();try{localStorage.setItem(TOUR_KEY,'1');}catch{}if(tourReturnFocus?.isConnected&&tourReturnFocus!==document.body)tourReturnFocus.focus();else document.getElementById('helpBtn').focus();}
 }
-function toggleHelp(show){
-  const dialog=document.getElementById('quickStart');
-  if(show){
-    tourReturnFocus=document.activeElement;showView('fieldView');tourStep=0;
-    document.getElementById('mapOptions').open=false;
-    if(!dialog.open)dialog.showModal();renderTour();
-  }else{
-    if(dialog.open)dialog.close();
-    try{localStorage.setItem(TOUR_KEY,'1');}catch{}
-    if(tourReturnFocus?.isConnected&&tourReturnFocus!==document.body)tourReturnFocus.focus();
-    else document.getElementById('helpBtn').focus();
-  }
-}
-window.addEventListener('resize',positionTour);
-window.visualViewport?.addEventListener('resize',positionTour);
 
 document.querySelectorAll('.tab').forEach(t=>t.onclick=()=>showView(t.dataset.view));
 document.getElementById('backBtn').onclick=()=>showView('fieldView');
@@ -639,17 +615,17 @@ document.getElementById('pavedToggle').onclick=e=>{showPaved=!showPaved;renderTr
 document.getElementById('signalsToggle').onclick=e=>{
   const on=map.hasLayer(signalLayer);if(on)map.removeLayer(signalLayer);else signalLayer.addTo(map);setLayerButton(e.currentTarget,!on);
 };
-document.getElementById('helpBtn').onclick=()=>toggleHelp(true);
+document.getElementById('helpBtn').onclick=()=>toggleHelp(true,true);
 document.getElementById('closeHelpBtn').onclick=()=>toggleHelp(false);
-document.getElementById('learnConceptBtn').onclick=()=>{toggleHelp(false);showView('infoView');document.getElementById('psychogeocaching').scrollIntoView({block:'start'});};
-document.getElementById('gotItBtn').onclick=()=>{if(tourStep===tourSteps.length-1)toggleHelp(false);else{tourStep++;renderTour();}};
-document.getElementById('tourBackBtn').onclick=()=>{if(tourStep>0){tourStep--;renderTour();}};
+document.getElementById('gotItBtn').onclick=()=>toggleHelp(false);
+document.getElementById('showFaqBtn').onclick=()=>renderTour(true);
+document.getElementById('showWelcomeBtn').onclick=()=>renderTour(false);
 document.getElementById('quickStart').addEventListener('cancel',e=>{e.preventDefault();toggleHelp(false);});
 document.getElementById('trackStartBtn').onclick=startTracking;
 document.getElementById('trackStopBtn').onclick=stopTracking;
 document.getElementById('trackClearBtn').onclick=clearTrack;
 const startHint=document.getElementById('startHint');
-try{if(localStorage.getItem(START_HINT_KEY)==='1')startHint.classList.add('dismissed');}catch{}
+startHint.classList.add('dismissed');
 document.getElementById('dismissStartHint').onclick=()=>{try{localStorage.setItem(START_HINT_KEY,'1');}catch{}startHint.classList.add('dismissed');};
 
 document.getElementById('waypointsToggle').onclick=e=>{
@@ -859,7 +835,7 @@ const launchParams=new URLSearchParams(location.search);
 const incomingSignal=launchParams.get('signal');if(incomingSignal)openSignal(incomingSignal);
 // Direct NFC/signal/place links keep their destination, rather than being covered by onboarding.
 let needsTour=true;try{needsTour=localStorage.getItem(TOUR_KEY)!=='1';}catch{}
-// Map-first: HELP opens the optional guided tour.
+if(needsTour&&!location.search&&!location.hash)toggleHelp(true);
 // Location remains an explicit opt-in after entering the field.
 if('serviceWorker' in navigator)window.addEventListener('load',()=>{
   let refreshing=false;

@@ -27,7 +27,7 @@
   <link rel="manifest" href="manifest.webmanifest" />
   <link rel="preconnect" href="https://unpkg.com" />
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
-  <link rel="stylesheet" href="styles.css?v=31" />
+  <link rel="stylesheet" href="styles.css?v=32" />
 </head>
 <body data-release="29">
   <div class="noise" aria-hidden="true"></div>
@@ -43,7 +43,7 @@
     </a>
     <div class="top-actions">
       <a class="signal-link" href="https://relay.loudestriot.com" aria-label="Open RELAY music archive"><img src="icons/signal-glyph-180.png" alt="" aria-hidden="true" /></a>
-      <button id="helpBtn" class="icon-btn" type="button" aria-label="How to use DRIFT">HELP</button>
+      <button id="helpBtn" class="icon-btn" type="button" aria-label="Frequently asked questions">FAQ</button>
       <button id="locateBtn" class="icon-btn" type="button" aria-label="Use my location">LOCATE</button>
     </div>
   </header>
@@ -53,7 +53,7 @@
       <div id="map" aria-label="DRIFT Hines Park map"></div>
       <div class="map-shade"></div>
       <div id="mapTileNotice" class="map-tile-notice" role="status" hidden>Map tiles unavailable. Trails and finds may still be visible. Check your connection.</div>
-      <aside class="drift-map-key" aria-label="Map legend"><strong>HINES PARK</strong><span><i class="key-find"></i> Find</span><span><i class="key-bike"></i> Bike trail</span><span><i class="key-paved"></i> Paved path</span><span>Tap a find or trail for details.</span></aside>
+      <aside class="drift-map-key" aria-label="Map legend"><strong>HINES PARK</strong><span><i class="key-find"></i> Find</span><span><i class="key-bike"></i> Bike trail</span><span><i class="key-paved"></i> Paved path</span><span>Tap a marker to explore.</span></aside>
       <div class="hines-controls" aria-label="Hines Park navigation">
         <button id="signalsToggle" class="chip active" type="button" aria-pressed="true">DISCOVERY FINDS</button>
         <select id="hinesPlaceSelect" class="hines-control" aria-label="Choose a Hines Park place">
@@ -71,7 +71,7 @@
         </select>
       </div>
       <div class="map-head">
-        <details id="mapOptions" class="map-menu"><summary>MAP LAYERS</summary><div class="map-menu-body">
+        <details id="mapOptions" class="map-menu"><summary>MAP TOOLS</summary><div class="map-menu-body">
         <div class="eyebrow">HINES PARK</div>
         <div class="statusline"><span class="pulse"></span><span id="geoStatus">LOCATION OFF</span></div>
         <p id="locationNotice" class="location-notice" role="status" hidden></p>
@@ -91,8 +91,7 @@
         </div>
         <span id="trailMapStatus" role="status">LOADING TRAILS…</span>
         <button id="hinesHomeBtn" class="hines-control" type="button">RESET MAP</button>
-        </div></details>
-        <button id="addWaypointBtn" class="chip" type="button">ADD WAYPOINT</button>
+        <button id="addWaypointBtn" class="chip" type="button">ADD WAYPOINT</button></div></details>
       </div>
 
       <aside id="startHint" class="start-hint" aria-label="How to start">
@@ -271,19 +270,7 @@
     <button class="tab" data-view="infoView"><span>⋯</span>ABOUT</button>
   </nav>
 
-  <dialog id="quickStart" class="field-tour" aria-labelledby="quickStartTitle" aria-describedby="tourDescription">
-    <div id="tourSpotlight" aria-hidden="true"></div>
-    <div class="tour-card">
-      <div class="signal-brand-stamp"><img src="icons/signal-glyph-192.png" alt="" aria-hidden="true" /><span>DRIFT // FIELD SIGNAL</span></div>
-      <div class="modal-head">
-        <div><div id="tourProgress" class="eyebrow">STEP 1 OF 3</div><h2 id="quickStartTitle" tabindex="-1">Find your bearings.</h2></div>
-        <button id="closeHelpBtn" class="icon-btn" type="button">SKIP TOUR</button>
-      </div>
-      <p id="tourDescription">DRIFT is a map for curious walks, music, and creative finds in Hines Park. LOCATE shows where you are, or choose a park from PLACES. Browsing does not need location.</p>
-      <div class="tour-actions"><button id="tourBackBtn" class="chip" type="button" hidden>BACK</button><button id="gotItBtn" class="primary" type="button">NEXT</button></div>
-      <button id="learnConceptBtn" class="inline-btn" type="button">WHAT IS DRIFT?</button>
-    </div>
-  </dialog>
+  <dialog id="quickStart" class="field-tour" aria-labelledby="quickStartTitle"><div class="tour-card"><div class="signal-brand-stamp"><img src="icons/signal-glyph-192.png" alt=""><span>DRIFT // FIELD SIGNAL</span></div><div class="modal-head"><h2 id="quickStartTitle" tabindex="-1">The landscape is transmitting.</h2><button id="closeHelpBtn" type="button" aria-label="Close">✕</button></div><section id="welcomeContent"><p>Explore Hines Park through sounds, unusual places and personal discoveries.</p><ol class="quick-steps"><li><strong>Locate yourself</strong><span>Tap Locate, or browse places without GPS.</span></li><li><strong>Discover a signal</strong><span>Tap a yellow marker for a place-linked find.</span></li><li><strong>Begin your DRIFT</strong><span>Explore at your own pace. Save observations in Journal.</span></li></ol><div class="tour-actions"><button id="gotItBtn" type="button">BEGIN EXPLORING</button></div><button id="showFaqBtn" class="inline-btn" type="button">READ FAQ</button></section><section id="faqContent" hidden><details><summary>What is DRIFT?</summary><p>An artistic exploration of Hines Park through places, sounds and personal discoveries.</p></details><details><summary>How do I get started?</summary><p>Tap LOCATE to see your position, or choose a place without sharing your location. Tap a yellow marker to explore a find.</p></details><details><summary>What is psychogeocaching?</summary><p>Exploring how places affect your experience, combined with location-linked creative discoveries.</p></details><details><summary>What are the yellow dots?</summary><p>Discovery finds. Tap one to see its name, clue and details.</p></details><details><summary>What do the lines mean?</summary><p>Blue solid lines are mapped mountain bike trails; dashed lines are mapped paved paths.</p></details><details><summary>What is Signal Mode?</summary><p>An abstract view without the geographic basemap. Switch back under Map layers.</p></details><details><summary>Do I need an NFC card?</summary><p>No. Cards are optional; hold the top of your phone near a card and tap its notification.</p></details><details><summary>Can I add my own discoveries?</summary><p>Open Map tools and choose Add waypoint. Use Journal for observations and photos. Export a backup before clearing browser data.</p></details><details><summary>Can I record my journey?</summary><p>Open Record route to start or save a route. Location permission is required.</p></details><details><summary>Where can I hear the music?</summary><p>Explore <a href="https://relay.loudestriot.com">Hines Park Transmissions</a>.</p></details><details><summary>Is DRIFT a navigation app?</summary><p>It is an artistic exploration tool, not a substitute for navigation or current trail conditions. Respect public access, closures and memorial sites.</p></details><button id="showWelcomeBtn" type="button">QUICK START</button></section></div></dialog>
 
   <dialog id="waypointDialog" class="waypoint-dialog" aria-labelledby="waypointTitle">
     <form id="waypointForm">
@@ -316,7 +303,7 @@
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
   <script src="journal-media.js?v=28"></script>
   <script src="share.js?v=28"></script>
-  <script src="app.js?v=31"></script>
+  <script src="app.js?v=32"></script>
 </body>
 </html>
 
