@@ -1,7 +1,7 @@
 const FIELD_KEY='lr-drift-v03';
 const OLD_KEYS=['lr-field-relay-v01'];
 const START_HINT_KEY='lr-drift-start-hint-v29';
-const TOUR_KEY='lr-drift-tour-v32';
+const TOUR_KEY='lr-drift-tour-v33';
 const INTERCEPT_RADIUS=140;
 const DETECT_RADIUS=2500;
 const MAX_LOCATION_ACCURACY=250;
@@ -565,19 +565,42 @@ function clearTrack(){
 }
 
 function setLayerButton(btn,on){btn.classList.toggle('active',on);btn.setAttribute('aria-pressed',String(on));}
-let tourReturnFocus=null;
+const tourSteps=[
+{target:'locateBtn',title:'Get your bearings',text:'DRIFT is the interactive companion to Hines Park Transmissions, a sound project by nøfuture. Explore the landscape rather than race to a destination.',why:'LOCATE shows your position. GPS is optional; you can browse from anywhere.',label:'LOCATE'},
+{target:'mapOptions',title:'Choose your map',text:'EXPLORE MAP opens the layers. Geographic Map shows roads and water; Signal Mode removes the basemap. Turn trails, landmarks and waypoints on or off.',why:'Choose what you want to see. Blue lines are bike trails; dashed lines are paved paths.',label:'EXPLORE MAP'},
+{target:'signalsToggle',title:'Discover a signal',text:'Yellow markers are discovery finds. Tap one for its name and clue, or use GO TO PLACE to explore a named location.',why:'Find connections between a place and a sound or creative work. NFC cards are optional.',label:'DISCOVERY FINDS'},
+{target:'journalTab',title:'Make it your own',text:'Use JOURNAL for observations and photos. EXPLORE MAP contains Add Waypoint; Record Route is optional.',why:'Create your own record of the landscape. Respect public access and park rules.',label:'JOURNAL'}];
+let tourReturnFocus=null,tourStep=0,tourFaq=false;
+function positionTour(){
+ const dialog=document.getElementById('quickStart'),spot=document.getElementById('tourSpotlight');
+ if(!dialog.open||tourFaq){spot.hidden=true;return;}
+ const target=document.getElementById(tourSteps[tourStep].target);
+ if(!target){spot.hidden=true;return;}
+ const rect=target.getBoundingClientRect();spot.hidden=false;
+ Object.assign(spot.style,{left:rect.left+'px',top:rect.top+'px',width:rect.width+'px',height:rect.height+'px'});
+ dialog.classList.toggle('tour-top-card',tourStep===3);
+}
 function renderTour(faq=false){
- document.getElementById('welcomeContent').hidden=faq;
- document.getElementById('faqContent').hidden=!faq;
- const title=document.getElementById('quickStartTitle');
- title.textContent=faq?'DRIFT // FAQ':'The landscape is transmitting.';
- title.focus();
+ tourFaq=faq;document.getElementById('welcomeContent').hidden=faq;document.getElementById('faqContent').hidden=!faq;
+ const dialog=document.getElementById('quickStart');dialog.classList.toggle('guided-tour',!faq);
+ const step=tourSteps[tourStep],title=document.getElementById('quickStartTitle');
+ document.getElementById('mapOptions').open=!faq&&tourStep===1;
+ title.textContent=faq?'DRIFT // FAQ':step.title;
+ document.getElementById('tourProgress').textContent='STEP '+(tourStep+1)+' / 4';
+ document.getElementById('tourDescription').textContent=step.text;
+ document.getElementById('tourWhy').textContent=step.why;
+ document.getElementById('tourTargetPreview').textContent=step.label;
+ document.getElementById('tourBackBtn').hidden=tourStep===0;
+ document.getElementById('gotItBtn').textContent=tourStep===3?'BEGIN YOUR DRIFT':'NEXT';
+ requestAnimationFrame(positionTour);title.focus();
 }
 function toggleHelp(show,faq=false){
  const dialog=document.getElementById('quickStart');
- if(show){tourReturnFocus=document.activeElement;if(!dialog.open)dialog.showModal();renderTour(faq);}
- else{if(dialog.open)dialog.close();try{localStorage.setItem(TOUR_KEY,'1');}catch{}if(tourReturnFocus?.isConnected&&tourReturnFocus!==document.body)tourReturnFocus.focus();else document.getElementById('helpBtn').focus();}
+ if(show){tourReturnFocus=document.activeElement;if(!faq){showView('fieldView');tourStep=0;}if(!dialog.open)dialog.showModal();renderTour(faq);}
+ else{document.getElementById('mapOptions').open=false;if(dialog.open)dialog.close();try{localStorage.setItem(TOUR_KEY,'1');}catch{}if(tourReturnFocus?.isConnected&&tourReturnFocus!==document.body)tourReturnFocus.focus();else document.getElementById('helpBtn').focus();}
 }
+window.addEventListener('resize',positionTour);
+window.visualViewport?.addEventListener('resize',positionTour);
 
 document.querySelectorAll('.tab').forEach(t=>t.onclick=()=>showView(t.dataset.view));
 document.getElementById('backBtn').onclick=()=>showView('fieldView');
@@ -617,9 +640,11 @@ document.getElementById('signalsToggle').onclick=e=>{
 };
 document.getElementById('helpBtn').onclick=()=>toggleHelp(true,true);
 document.getElementById('closeHelpBtn').onclick=()=>toggleHelp(false);
-document.getElementById('gotItBtn').onclick=()=>toggleHelp(false);
+document.getElementById('gotItBtn').onclick=()=>{if(tourStep===3)toggleHelp(false);else{tourStep++;renderTour();}};
+document.getElementById('tourBackBtn').onclick=()=>{if(tourStep>0){tourStep--;renderTour();}};
+document.getElementById('skipTourBtn').onclick=()=>toggleHelp(false);
 document.getElementById('showFaqBtn').onclick=()=>renderTour(true);
-document.getElementById('showWelcomeBtn').onclick=()=>renderTour(false);
+document.getElementById('showWelcomeBtn').onclick=()=>{showView('fieldView');tourStep=0;renderTour(false);};
 document.getElementById('quickStart').addEventListener('cancel',e=>{e.preventDefault();toggleHelp(false);});
 document.getElementById('trackStartBtn').onclick=startTracking;
 document.getElementById('trackStopBtn').onclick=stopTracking;
