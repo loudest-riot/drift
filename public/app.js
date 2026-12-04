@@ -1,6 +1,6 @@
 const FIELD_KEY='lr-drift-v03';
 const OLD_KEYS=['lr-field-relay-v01'];
-const START_HINT_KEY='lr-drift-start-hint-v28';
+const START_HINT_KEY='lr-drift-start-hint-v29';
 const TOUR_KEY='lr-drift-tour-v1';
 const INTERCEPT_RADIUS=140;
 const DETECT_RADIUS=2500;
@@ -221,6 +221,7 @@ function initMap(){
 }
 function setMapStyle(style){
   const minimal=style!=='standard';
+  document.getElementById('map').classList.toggle('field-map',minimal);
   if(baseLayer)map.removeLayer(baseLayer);
   baseLayer=null;
   if(!minimal)baseLayer=L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{
@@ -264,7 +265,7 @@ function renderTrails(){
   trailLayer=L.geoJSON(trailData.geometry,{
     attribution:'Trails: <a href="https://www.waynecounty.com/gisserver/rest/services/ParkFinder/Trails/MapServer/0">Wayne County</a>',
     filter:feature=>feature.properties.kind==='mtb'?showMTB:showPaved,
-    style:feature=>({color:feature.properties.kind==='mtb'?'#344d36':'#899488',weight:feature.properties.kind==='mtb'?3:2,opacity:.9,dashArray:feature.properties.kind==='mtb'?null:'5 5'}),
+    style:feature=>({color:feature.properties.kind==='mtb'?'#63b8ed':'#a0b5c9',weight:feature.properties.kind==='mtb'?3:2,opacity:.9,dashArray:feature.properties.kind==='mtb'?null:'5 5'}),
     onEachFeature:(feature,line)=>{
       const p=feature.properties;
       bindLocationInfo(line,`<div class="map-popup"><div class="eyebrow">${esc(p.kind.toUpperCase())} // ${esc(p.surface)}</div><strong>${esc(p.name)}</strong><button type="button" class="popup-details" data-trail="${esc(p.trailId)}">VIEW TRAIL →</button></div>`);
@@ -854,7 +855,7 @@ const launchParams=new URLSearchParams(location.search);
 const incomingSignal=launchParams.get('signal');if(incomingSignal)openSignal(incomingSignal);
 // Direct NFC/signal/place links keep their destination, rather than being covered by onboarding.
 let needsTour=true;try{needsTour=localStorage.getItem(TOUR_KEY)!=='1';}catch{}
-if(needsTour&&!['signal','place','suggest_place'].some(key=>launchParams.has(key)))toggleHelp(true);
+// Map-first: HELP opens the optional guided tour.
 // Location remains an explicit opt-in after entering the field.
 if('serviceWorker' in navigator)window.addEventListener('load',()=>{
   let refreshing=false;
