@@ -280,3 +280,18 @@ button:focus-visible,a:focus-visible,select:focus-visible{outline:3px solid #b5d
 .tour-card #learnConceptBtn{color:#344d36;margin-top:8px}.tour-card :focus-visible{outline:3px solid #719745;outline-offset:3px}
 @media(max-height:600px){.tour-card,.tour-bottom-target .tour-card{bottom:70px;max-height:calc(100dvh - 150px);padding:12px}.tour-card .signal-brand-stamp,.tour-card .tour-dedication{display:none}.tour-card p{margin:8px 0}}
 .picking-waypoint #fieldView>.start-hint{display:none}
+
+/* Release 29: field-first visual identity */
+body[data-release="29"] .topbar,body[data-release="29"] .tabbar{background:#08182b;color:#e6efff;border-color:#294762}
+body[data-release="29"] .tab{color:#a0b5c9}body[data-release="29"] .tab.active{color:#f3db5a}
+#fieldView #map.field-map{background-color:#0b2036;background-image:radial-gradient(ellipse at 35% 40%,#173e58 0%,transparent 65%),linear-gradient(#a2c6e00b 1px,transparent 1px),linear-gradient(90deg,#a2c6e00b 1px,transparent 1px);background-size:auto,32px 32px,32px 32px}
+#fieldView .field-map .city-label{color:#c3d9ed;text-shadow:0 1px 3px #07182a;opacity:.85}
+#fieldView .signal-dot{position:relative;background:#f3db5a;border:2px solid #fff4b3;box-shadow:0 0 12px #f3db5a88;width:22px;height:22px}
+#fieldView .signal-dot.unlocked{background:#8de2bc;border-color:#d7ffec;box-shadow:0 0 12px #8de2bc88}
+#fieldView .signal-dot::after{content:"";position:absolute;inset:-3px;border:1px solid #f3db5a;border-radius:50%;pointer-events:none;animation:field-signal-ring 3.8s ease-out infinite}
+#fieldView .signal-dot.unlocked::after{border-color:#8de2bc}
+@keyframes field-signal-ring{0%{transform:scale(1);opacity:.8}85%,100%{transform:scale(2.3);opacity:0}}
+#fieldView>.start-hint{background:#0b1c30f2;color:#e6efff;border:1px solid #416685;border-radius:10px;box-shadow:0 6px 24px #0005;max-width:360px;padding:12px;bottom:54px}
+#fieldView>.start-hint strong{font-size:18px;letter-spacing:-.02em}#fieldView>.start-hint p{color:#b5cce2;font-size:12px;margin:5px 0}#fieldView>.start-hint button{background:#f3db5a;color:#14202c;font-size:11px;min-height:44px;padding:8px 14px}.field-kicker{font:10px ui-monospace,monospace;color:#83beff;letter-spacing:.12em;margin-bottom:6px}
+@media(orientation:landscape) and (max-height:500px){#fieldView>.start-hint{max-width:250px;bottom:12px;padding:8px}#fieldView>.start-hint strong{font-size:14px}#fieldView>.start-hint p{display:none}.field-kicker{font-size:9px}#fieldView>.start-hint button{min-height:36px}}
+@media(prefers-reduced-motion:reduce){#fieldView .signal-dot::after{animation:none;opacity:.45}}
