@@ -203,7 +203,7 @@ function toast(msg){const t=document.createElement('div');t.className='toast';t.
 
 function initMap(){
   map=L.map('map',{zoomControl:false,attributionControl:true,minZoom:10,maxZoom:19}).setView([42.3775,-83.3725],12);
-  setMapStyle('minimal');
+  setMapStyle('standard');
   signalLayer=L.layerGroup().addTo(map);
   landmarkLayer=L.layerGroup();
   waypointLayer=L.layerGroup();
@@ -225,8 +225,11 @@ function setMapStyle(style){
   if(baseLayer)map.removeLayer(baseLayer);
   baseLayer=null;
   if(!minimal)baseLayer=L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{
-    maxZoom:19,attribution:'© OpenStreetMap contributors'
+    maxZoom:19,attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>'
   }).addTo(map);
+  const notice=document.getElementById('mapTileNotice');
+  notice.hidden=true;
+  if(baseLayer){baseLayer.on('tileerror',()=>{notice.hidden=false;});baseLayer.on('tileload',()=>{notice.hidden=true;});}
   document.querySelectorAll('.map-style').forEach(btn=>{
     const active=btn.dataset.mapStyle===(minimal?'minimal':'standard');
     btn.classList.toggle('active',active);btn.setAttribute('aria-pressed',String(active));
@@ -314,6 +317,7 @@ function renderMarkers(){
     const html=`<div class="signal-dot ${sig.jp?'jp':''} ${st.unlocked?'unlocked':''}"></div>`;
     const marker=L.marker([sig.lat,sig.lng],{icon:L.divIcon({className:'',html,iconSize:[22,22],iconAnchor:[11,11]})}).addTo(signalLayer);
     bindLocationInfo(marker,`<div class="map-popup"><div class="eyebrow">${esc(sig.code)} // ${esc(st.label)}</div><strong>${esc(sig.name)}</strong><p>${esc(sig.region)}</p><button type="button" class="popup-details" data-signal="${esc(sig.id)}">VIEW FIND →</button></div>`);
+    marker.bindTooltip(esc(sig.name),{direction:'top',offset:[0,-12],className:'drift-signal-label',permanent:true});
     markers.set(sig.id,marker);
   });
 }
@@ -601,7 +605,7 @@ window.visualViewport?.addEventListener('resize',positionTour);
 
 document.querySelectorAll('.tab').forEach(t=>t.onclick=()=>showView(t.dataset.view));
 document.getElementById('backBtn').onclick=()=>showView('fieldView');
-document.getElementById('locateBtn').onclick=()=>{document.getElementById('mapOptions').open=true;startLocation(true);};
+document.getElementById('locateBtn').onclick=()=>{startLocation(true);};
 document.getElementById('hinesHomeBtn').onclick=()=>{centerOnNextFix=false;map.closePopup();map.fitBounds(HINES_BOUNDS,{padding:[18,18],animate:false});document.getElementById('hinesPlaceSelect').value='';};
 document.getElementById('hinesPlaceSelect').onchange=e=>{
   if(hinesCatalog.length){const id=e.target.value;e.target.value='';e.target.blur();if(id==='__all__')location.href='places.html';else if(id)focusHinesPlace(id);return;}
